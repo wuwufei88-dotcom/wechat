@@ -1,0 +1,104 @@
+.container { background: #f8fafc; min-height: 100vh; padding-bottom: 40rpx; }
+
+.fav-tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: sticky; top: 0; z-index: 10;
+}
+
+.fav-tab {
+  flex: 1; text-align: center;
+  padding: 28rpx 0;
+  font-size: 30rpx; color: #666;
+  position: relative;
+}
+
+.fav-tab.active {
+  color: #0d9488; font-weight: 700;
+}
+
+.fav-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 20%; width: 60%; height: 4rpx;
+  background: #0d9488; border-radius: 2rpx;
+}
+
+.fav-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  padding: 20rpx 24rpx;
+}
+
+.fav-car-card {
+  border-radius: 20rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.fc-img { width: 100%; height: 200rpx; }
+
+.fc-del {
+  position: absolute; top: 12rpx; right: 12rpx;
+  width: 48rpx; height: 48rpx;
+  background: rgba(0,0,0,0.4);
+  color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx;
+}
+
+.fc-info { padding: 16rpx; }
+
+.fc-name {
+  font-size: 28rpx; font-weight: 600; color: #222;
+  display: block; margin-bottom: 12rpx;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.fc-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.fc-price { font-size: 28rpx; }
+
+.fc-cart {
+  background: #0d9488; color: #fff;
+  font-size: 22rpx; padding: 8rpx 18rpx;
+  border-radius: 24rpx;
+}
+
+.fav-merchant-list { padding: 20rpx 24rpx; }
+
+.fm-card {
+  display: flex; align-items: center; gap: 20rpx;
+  padding: 24rpx; border-radius: 20rpx; margin-bottom: 20rpx;
+}
+
+.fm-logo {
+  width: 100rpx; height: 100rpx;
+  border-radius: 16rpx; background: #f0f0f0; flex-shrink: 0;
+}
+
+.fm-info { flex: 1; overflow: hidden; }
+
+.fm-name-row {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 10rpx;
+}
+
+.fm-name { font-size: 30rpx; font-weight: 600; color: #222; }
+.fm-del { font-size: 28rpx; color: #bbb; padding: 4rpx 8rpx; }
+.fm-addr, .fm-rating { font-size: 24rpx; color: #999; display: block; margin-top: 6rpx; }
+
+.empty-box {
+  display: flex; flex-direction: column;
+  align-items: center; padding: 120rpx 0;
+  gap: 20rpx; color: #bbb; font-size: 30rpx;
+}
+
+.go-btn {
+  background: #0d9488; color: #fff;
+  padding: 18rpx 56rpx; border-radius: 44rpx; font-size: 28rpx;
+}

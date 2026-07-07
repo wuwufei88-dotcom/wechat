@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>商户注册</title>
+		<link rel="stylesheet" href="../css/global.css">
+		<link rel="stylesheet" href="../css/admin_register.css">
+	</head>
+	<body>
+		<div class="register-container">
+			<div class="main-title">汽车租赁平台管理端</div>
+			<div class="example">
+				<div class="register-title">商户注册</div>
+				<form id="registerForm">
+					<div class="fixed-form-item">
+						<label class="form-label">商户名：</label>
+						<input type="text" id="username" class="fixed-input" placeholder="请输入商户名">
+					</div>
+					<div class="fixed-form-item">
+						<label class="form-label">密码：</label>
+						<input type="password" id="password" class="fixed-input" placeholder="请输入6位密码">
+					</div>
+					<div class="fixed-form-item">
+						<label class="form-label">确认密码：</label>
+						<input type="password" id="confirmPwd" class="fixed-input" placeholder="请再次输入密码">
+					</div>
+				</form>
+				<div class="button-container">
+					<button class="submit" id="registerBtn">注册</button>
+					<button class="reset" id="resetBtn">重置</button>
+					<a href="/static/manage/pages/admin_login.html" class="login-link">已有账号，去登录</a>
+				</div>
+			</div>
+		</div>
+		<script src="../js/request.js"></script>
+		<script src="../js/admin_register.js"></script>
+	</body>
+</html>

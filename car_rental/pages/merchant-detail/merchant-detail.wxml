@@ -1,0 +1,60 @@
+<!-- pages/merchant-detail/merchant-detail.wxml -->
+<view class="container">
+  <!-- 商家信息卡片 -->
+  <view class="merchant-header card" wx:if="{{merchant}}">
+    <image src="{{merchant.logo}}" class="merchant-logo" mode="aspectFill"/>
+    <view class="merchant-info">
+      <view class="merchant-name-row">
+        <text class="merchant-name">{{merchant.name}}</text>
+        <view class="fav-merchant" catchtap="toggleMerchantFav" data-id="{{merchant.id}}">
+          {{merchant.isFav ? '❤️' : '🤍'}}
+        </view>
+      </view>
+      <view class="merchant-tags">
+        <text class="tag-blue">{{merchant.type}}</text>
+        <text class="merchant-rating">⭐ {{merchant.rating}}</text>
+      </view>
+      <text class="merchant-addr">📍 {{merchant.address}}</text>
+      <text class="merchant-count">在售车型：{{merchant.carCount || carList.length}}辆</text>
+    </view>
+  </view>
+
+  <view class="merchant-header card" wx:elif="{{!loading && !merchant}}">
+    <text class="empty-merchant">暂无该商家信息</text>
+  </view>
+
+  <!-- 在售车辆 -->
+  <view class="section-title-bar">
+    <text class="section-title">在售车辆</text>
+  </view>
+
+  <view class="car-grid" wx:if="{{carList.length > 0}}">
+    <view class="grid-card card" wx:for="{{carList}}" wx:key="id"
+          bindtap="goCarDetail" data-id="{{item.id}}">
+      <view class="discount-tag" wx:if="{{item.discount}}">{{item.discount}}折</view>
+      <image src="{{item.imageUrl}}" class="grid-img" mode="aspectFill" lazy-load/>
+      <view class="grid-info">
+        <text class="grid-name">{{item.name}}</text>
+        <view class="grid-tags">
+          <text class="tag-blue" wx:for="{{item.tags || []}}" wx:key="*this" wx:for-item="t">{{t}}</text>
+        </view>
+        <view class="grid-bottom">
+          <view>
+            <text class="price">¥{{item.price}}</text>
+            <text class="day-text">/天</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-box" wx:if="{{loadingCars}}">
+    <view class="loading-spin"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty-box" wx:if="{{!loadingCars && carList.length === 0 && merchant}}">
+    <text style="font-size:100rpx">🚗</text>
+    <text>该商家暂无在售车辆</text>
+  </view>
+</view>

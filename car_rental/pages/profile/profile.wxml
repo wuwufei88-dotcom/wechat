@@ -1,0 +1,105 @@
+<!-- pages/profile/profile.wxml -->
+<view class="container">
+  <!-- 顶部用户信息 -->
+  <view class="profile-header">
+    <view class="header-bg"/>
+    <view class="user-info-row">
+      <view class="avatar-wrap">
+        <image src="{{avatarUrl || userInfo.avatar || '/assets/icons/profile.png'}}"
+               class="avatar" mode="aspectFill"/>
+      </view>
+      <view class="user-details">
+        <text class="username">{{userInfo.nickname || '未登录'}}</text>
+        <text class="user-phone">📱 {{userInfo.phone || ''}}</text>
+        <view class="user-tags">
+          <text class="tag-blue">{{userInfo.occupation || '普通用户'}}</text>
+          <view class="vip-tag">VIP</view>
+        </view>
+      </view>
+      <view class="edit-btn-wrap" bindtap="editProfile">
+        <text class="edit-icon">✏️</text>
+      </view>
+    </view>
+    <view class="avatar-btn-wrap">
+      <button class="avatar-upload-btn" hover-class="none" bindtap="chooseAvatar">上传头像</button>
+    </view>
+
+    <!-- 数据统计 -->
+    <view class="stats-row">
+      <view class="stat-block" bindtap="goOrders" data-tab="all">
+        <text class="stat-num">{{stats.totalOrders}}</text>
+        <text class="stat-name">总订单</text>
+      </view>
+      <view class="stat-block" bindtap="goFavorites">
+        <text class="stat-num">{{stats.favCars}}</text>
+        <text class="stat-name">我的收藏</text>
+      </view>
+      <view class="stat-block">
+        <text class="stat-num">{{userInfo.balance || '0.00'}}</text>
+        <text class="stat-name">账户余额</text>
+      </view>
+      <view class="stat-block" bindtap="goReviews">
+        <text class="stat-num">{{stats.reviews}}</text>
+        <text class="stat-name">我的评价</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单快捷入口 -->
+  <view class="order-entry card">
+    <view class="oe-header">
+      <text class="oe-title">我的订单</text>
+      <text class="oe-all" bindtap="goOrders" data-tab="all">全部订单 ›</text>
+    </view>
+    <view class="oe-list">
+      <view class="oe-item" wx:for="{{orderEntries}}" wx:key="val"
+            bindtap="goOrders" data-tab="{{item.val}}">
+        <view class="oe-icon-wrap">
+          <image class="oe-icon-img" src="{{item.iconPath}}" mode="aspectFit"/>
+          <view class="oe-badge" wx:if="{{item.count > 0}}">{{item.count}}</view>
+        </view>
+        <text class="oe-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section card">
+    <view class="menu-item" wx:for="{{menuItems}}" wx:key="id"
+          bindtap="onMenuItem" data-action="{{item.action}}">
+      <view class="menu-left">
+        <view class="menu-icon-wrap" style="background:{{item.bgColor}}">
+          <image class="menu-icon-img" src="{{item.iconPath}}" mode="aspectFit"/>
+        </view>
+        <text class="menu-name">{{item.name}}</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置菜单 -->
+  <view class="menu-section card" style="margin-top:20rpx">
+    <view class="menu-item" wx:for="{{settingItems}}" wx:key="id"
+          bindtap="onMenuItem" data-action="{{item.action}}">
+      <view class="menu-left">
+        <view class="menu-icon-wrap" style="background:{{item.bgColor}}">
+          <image class="menu-icon-img" src="{{item.iconPath}}" mode="aspectFit"/>
+        </view>
+        <text class="menu-name">{{item.name}}</text>
+      </view>
+      <view class="menu-right">
+        <switch wx:if="{{item.type === 'switch'}}" checked="{{item.checked}}"
+                color="#0d9488" bindchange="onSwitchChange" data-action="{{item.action}}"/>
+        <text class="menu-arrow" wx:else>›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="logout">退出登录</view>
+
+  <view style="height:40rpx"/>
+</view>

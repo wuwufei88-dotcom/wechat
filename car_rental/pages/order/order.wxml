@@ -1,0 +1,85 @@
+<!-- pages/order/order.wxml -->
+<view class="container">
+  <!-- 状态Tab -->
+  <view class="status-tabs">
+    <view class="s-tab {{activeTab === item.val ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="val"
+          bindtap="switchTab" data-val="{{item.val}}">
+      {{item.label}}
+      <view class="tab-badge" wx:if="{{item.showDot}}">{{item.count}}</view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list" wx:if="{{orderList.length > 0}}">
+    <view class="order-card card" wx:for="{{orderList}}" wx:key="id">
+      <!-- 卡片头 -->
+      <view class="oc-header">
+        <text class="oc-merchant">{{item.merchantName}}</text>
+        <text class="oc-status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+
+      <!-- 车辆预览 -->
+      <view class="oc-items">
+        <view class="oc-item" wx:for="{{item.items}}" wx:key="id" wx:for-item="car">
+          <image src="{{car.imageUrl}}" class="oc-img" mode="aspectFill"/>
+          <view class="oc-car-info">
+            <text class="oc-car-name">{{car.name}}</text>
+            <view class="oc-tags">
+              <text class="tag-blue" wx:for="{{car.tags}}" wx:key="*this" wx:for-item="t">{{t}}</text>
+            </view>
+            <text class="oc-days">租期：{{car.days || item.totalDays}} 天</text>
+          </view>
+          <text class="oc-price">¥{{car.price * (car.days || item.totalDays)}}</text>
+        </view>
+      </view>
+
+      <!-- 时间信息 -->
+      <view class="oc-time">
+        <text class="oc-time-text">🗓 {{item.startDate}} ~ {{item.endDate}}</text>
+        <text class="oc-create">下单：{{item.createTime}}</text>
+      </view>
+
+      <!-- 合计 -->
+      <view class="oc-total-row">
+        <text class="oc-total-label">共{{item.items.length}}件</text>
+        <view>
+          <text class="oc-total-label">合计：</text>
+          <text class="oc-total-price">¥{{item.totalPrice}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="oc-actions">
+        <view class="oc-btn outline" bindtap="goDetail" data-id="{{item.id}}">订单详情</view>
+        <block wx:if="{{item.status === 'unpaid'}}">
+          <view class="oc-btn outline red" bindtap="cancelOrder" data-id="{{item.id}}">取消订单</view>
+          <view class="oc-btn primary" bindtap="payOrder" data-id="{{item.id}}">去支付</view>
+        </block>
+        <block wx:elif="{{item.status === 'paid'}}">
+          <view class="oc-btn outline" bindtap="contactMerchant" data-id="{{item.id}}">联系商家</view>
+          <view class="oc-btn primary" bindtap="confirmPickup" data-id="{{item.id}}">确认取车</view>
+        </block>
+        <block wx:elif="{{item.status === 'using'}}">
+          <view class="oc-btn outline" bindtap="contactMerchant" data-id="{{item.id}}">联系商家</view>
+          <view class="oc-btn primary" bindtap="returnCar" data-id="{{item.id}}">申请还车</view>
+        </block>
+        <block wx:elif="{{item.status === 'done'}}">
+          <view class="oc-btn outline" bindtap="applyRefund" data-id="{{item.id}}">申请退款</view>
+          <view class="oc-btn primary" bindtap="goReview" data-id="{{item.id}}">去评价</view>
+        </block>
+        <block wx:elif="{{item.status === 'refunded'}}">
+          <view class="oc-btn outline" bindtap="goDetail" data-id="{{item.id}}">查看详情</view>
+          <view class="oc-btn primary" bindtap="reOrder" data-id="{{item.id}}">再次租赁</view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-box" wx:if="{{orderList.length === 0}}">
+    <text style="font-size:100rpx">📋</text>
+    <text>暂无{{currentTabLabel}}订单</text>
+    <view class="go-shop" bindtap="goCarList">去租车</view>
+  </view>
+</view>

@@ -1,0 +1,172 @@
+<!-- pages/car-detail/car-detail.wxml -->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <text class="nav-title">{{car.name}}</text>
+    <view class="nav-share" bindtap="onShare">⋯</view>
+  </view>
+
+  <!-- 图片轮播：images/cars/ 下 id-1.jpg、id-2.jpg、id-3.jpg -->
+  <swiper class="img-swiper" autoplay circular indicator-dots indicator-active-color="#0d9488" current="{{imgIndex}}" bindchange="onImgChange" wx:if="{{car.images && car.images.length}}">
+    <swiper-item wx:for="{{car.images}}" wx:key="index">
+      <image src="{{item}}" class="car-main-img" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+  <view class="img-counter" wx:if="{{car.images && car.images.length}}">{{imgIndex + 1}}/{{car.images.length}}</view>
+  <view class="img-swiper img-placeholder" wx:else>
+    <image src="/images/cars/1-1.jpg" class="car-main-img" mode="aspectFill" />
+  </view>
+
+  <!-- 价格、 基本信息 -->
+  <view class="info-card card">
+    <view class="price-block">
+      <view class="price-left">
+        <text class="big-price">¥{{car.price}}</text>
+        <text class="price-unit">/天</text>
+        <text class="origin-price" wx:if="{{car.originPrice}}"> 原¥{{car.originPrice}}</text>
+        <view class="discount-badge" wx:if="{{car.discount}}">{{car.discount}}折</view>
+      </view>
+      <view class="fav-wrap" bindtap="toggleFav">
+        <text class="fav-icon">{{isFav ? '❤️' : '🤍'}}</text>
+        <text class="fav-text">{{isFav ? '已收藏' : '收藏'}}</text>
+      </view>
+    </view>
+    <view class="car-name-full">{{car.name}}</view>
+    <view class="car-tags-row">
+      <view class="tag-blue" wx:for="{{car.tags || []}}" wx:key="*this" wx:for-item="t">{{t}}</view>
+    </view>
+    <view class="car-stats">
+      <view class="stat-item">
+        <text class="stat-val">{{car.orders}}</text>
+        <text class="stat-label">次租赁</text>
+      </view>
+      <view class="stat-divider" />
+      <view class="stat-item">
+        <text class="stat-val">⭐ {{car.rating}}</text>
+        <text class="stat-label">用户评分</text>
+      </view>
+      <view class="stat-divider" />
+      <view class="stat-item">
+        <text class="stat-val">{{car.stock}}</text>
+        <text class="stat-label">剩余库存</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 车辆参数 -->
+  <view class="section-card card">
+    <view class="sec-title">车辆参数</view>
+    <view class="params-grid">
+      <view class="param-item" wx:for="{{car.params || []}}" wx:key="label">
+        <text class="param-val">{{item.val}}</text>
+        <text class="param-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 租赁须知 -->
+  <view class="section-card card">
+    <view class="sec-title">租赁须知</view>
+    <view class="notice-list">
+      <view class="notice-item" wx:for="{{car.notices || []}}" wx:key="*this">
+        <text class="notice-dot">•</text>
+        <text class="notice-content">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商家信息 -->
+  <view class="section-card card" bindtap="goMerchant">
+    <view class="sec-title">所属商家</view>
+    <view class="merchant-row">
+      <image src="{{car.merchantLogo || '/images/cars/1-1.jpg'}}" class="m-logo" mode="aspectFill" binderror="onMerchantLogoError" data-id="{{car.merchantId}}" />
+      <view class="m-info">
+        <text class="m-name">{{car.merchantName}}</text>
+        <text class="m-addr">📍 {{car.merchantAddr}}</text>
+        <view class="m-tags">
+          <text class="tag-blue">{{car.merchantType}}</text>
+          <text class="m-rating">⭐ {{car.merchantRating}}</text>
+        </view>
+      </view>
+      <text class="go-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 用户评价 -->
+  <view class="section-card card">
+    <view class="sec-header">
+      <text class="sec-title">用户评价</text>
+      <text class="sec-more" bindtap="goAllReviews">全部 {{car.reviewCount}} 条 ›</text>
+    </view>
+    <!-- 评分概览 -->
+    <view class="rating-overview">
+      <view class="rating-big">
+        <text class="rating-num">{{car.rating}}</text>
+        <text class="rating-star">★★★★★</text>
+      </view>
+      <view class="rating-bars">
+        <view class="r-bar-item" wx:for="{{ratingBars}}" wx:key="star">
+          <text class="r-star-label">{{item.star}}星</text>
+          <view class="r-bar-bg">
+            <view class="r-bar-fill" style="width:{{item.pct}}"></view>
+          </view>
+          <text class="r-pct">{{item.pct}}%</text>
+        </view>
+      </view>
+    </view>
+    <!-- 评价列表 -->
+    <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+      <view class="rv-header">
+        <image src="{{item.avatar || '/assets/icons/profile.png'}}" class="rv-avatar" mode="aspectFill" />
+        <view class="rv-user-info">
+          <text class="rv-name">{{item.nickname}}</text>
+          <text class="rv-stars">{{item.starStr}}</text>
+        </view>
+        <text class="rv-date">{{item.date}}</text>
+      </view>
+      <text class="rv-content">{{item.content}}</text>
+      <scroll-view class="rv-imgs" scroll-x wx:if="{{item.images.length > 0}}">
+        <image
+          wx:for="{{item.images}}"
+          wx:key="*this"
+          wx:for-item="img"
+          src="{{img}}"
+          class="rv-img"
+          mode="aspectFill"
+          bindtap="previewReviewImg"
+          data-src="{{img}}"
+          data-index="{{index}}"
+        />
+      </scroll-view>
+      <view class="rv-tags">
+        <text class="rv-tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view style="height:160rpx" />
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-bar">
+  <view class="bottom-left">
+    <view class="bottom-action" bindtap="goAiConsult">
+      <view class="bottom-action-icon-wrap">
+        <image class="bottom-action-icon" src="/assets/icons/menu-ai.png" mode="aspectFit"/>
+      </view>
+      <text class="bottom-action-label">问问小驭</text>
+    </view>
+    <view class="bottom-action" bindtap="callMerchant">
+      <view class="bottom-action-icon-wrap">
+        <image class="bottom-action-icon" src="/assets/icons/menu-call.png" mode="aspectFit"/>
+      </view>
+      <text class="bottom-action-label">电话</text>
+    </view>
+  </view>
+  <view class="bottom-right">
+    <view class="btn-cart" bindtap="addToCart">加入购物车</view>
+    <view class="btn-now" bindtap="rentNow">立即租赁</view>
+  </view>
+</view>

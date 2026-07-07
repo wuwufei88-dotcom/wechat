@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>新增车辆信息</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: "Microsoft YaHei", sans-serif;
+			}
+
+			body {
+				background-color: #f5f5f5;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 100vh;
+				padding: 20px;
+			}
+
+			.car-add-card {
+				max-width: 700px;
+				width: 100%;
+				background-color: #fff;
+				border-radius: 8px;
+				padding: 30px;
+				box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+			}
+
+			/* 图片上传行 */
+			.car-image-row {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 30px;
+				margin-bottom: 30px;
+			}
+
+			/* 左侧车辆图片预览 */
+			.car-image-wrapper {
+				width: 180px;
+				height: 120px;
+				border-radius: 8px;
+				border: 4px solid #f1f5f9;
+				overflow: hidden;
+				background-color: #f8fafc;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.car-preview-img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			/* 右侧上传方框 */
+			.car-upload-box {
+				position: relative;
+				width: 180px;
+				height: 120px;
+				cursor: pointer;
+				border: 2px dashed #ccc;
+				transition: all 0.5s ease;
+			}
+
+			.car-upload-box:hover {
+				border-color: #ff0000;
+				background-color: #ccc;
+			}
+
+			#carImageInput {
+				position: absolute;
+				width: 100%;
+				height: 100%;
+				/* 透明度为0 */
+				opacity: 0;
+				/* 让该元素盖在最上面 */
+				z-index: 10;
+				cursor: pointer;
+			}
+
+			.upload-placeholder {
+				width: 100%;
+				height: 100%;
+				border-radius: 8px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				color: #999;
+			}
+
+			.plus-icon {
+				font-size: 36px;
+				line-height: 1;
+			}
+
+			.upload-text {
+				font-size: 14px;
+				margin-top: 4px;
+			}
+
+			/* 表单字段样式 */
+			.info-item {
+				display: flex;
+				align-items: center;
+				padding: 12px 0;
+				font-size: 15px;
+			}
+
+			.info-item .label {
+				width: 120px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.info-item input,
+			.info-item select {
+				flex: 1;
+				padding: 8px 10px;
+				border: 1px solid #e2e8f0;
+				border-radius: 4px;
+				font-size: 15px;
+				outline-color: #3b82f6;
+			}
+
+			.info-item textarea {
+				flex: 1;
+				padding: 8px 10px;
+				border: 1px solid #e2e8f0;
+				border-radius: 4px;
+				font-size: 15px;
+				outline-color: #3b82f6;
+				resize: vertical;
+				min-height: 60px;
+			}
+
+			/* 按钮组 */
+			.btn-group {
+				text-align: center;
+				margin-top: 30px;
+				display: flex;
+				justify-content: center;
+				gap: 20px;
+			}
+
+			.btn-save {
+				padding: 10px 25px;
+				background-color: #3b82f6;
+				color: #fff;
+				border: none;
+				border-radius: 4px;
+				cursor: pointer;
+				font-size: 15px;
+			}
+
+			.btn-save:hover {
+				background-color: #3274d6;
+			}
+
+			.btn-back {
+				padding: 10px 25px;
+				background-color: #64748b;
+				color: #fff;
+				border: none;
+				border-radius: 4px;
+				cursor: pointer;
+				font-size: 15px;
+			}
+
+			.btn-back:hover {
+				background-color: #505d6f;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="car-add-card">
+			<!-- 车辆图片 + 上传 -->
+			<div class="car-image-row">
+				<!-- 左侧：图片预览 -->
+				<div class="car-image-wrapper">
+					<img id="carPreview" class="car-preview-img" src="../img/car_images/default_car.jpeg" alt="车辆图片">
+				</div>
+				<!-- 右侧：上传方框 -->
+				<div class="car-upload-box">
+					<input type="file" id="carImageInput" accept="image/*">
+					<div class="upload-placeholder">
+						<span class="plus-icon">+</span>
+						<span class="upload-text">上传车辆图片</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- 表单字段 -->
+			<div class="info-item">
+				<span class="label">商家名：</span>
+				<input type="text" id="username" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">汽车品牌：</span>
+				<input type="text" id="brand" placeholder="请输入品牌，如宝马">
+			</div>
+			<div class="info-item">
+				<span class="label">生产年份：</span>
+				<input type="number" id="year" placeholder="请输入生产年份" min="2000" step="10">
+			</div>
+			<div class="info-item">
+				<span class="label">座位数：</span>
+				<input type="number" id="seats" placeholder="请输入座位数" min="2">
+			</div>
+			<div class="info-item">
+				<span class="label">燃油类型：</span>
+				<select id="fuel">
+					<option value="">请选择燃油类型</option>
+					<option value="汽油">汽油</option>
+					<option value="柴油">柴油</option>
+					<option value="新能源">新能源</option>
+					<option value="油电混合">油电混合</option>
+				</select>
+			</div>
+			<div class="info-item">
+				<span class="label">类型标签：</span>
+				<input type="text" id="tags" placeholder="请输入标签，如豪华，商务">
+			</div>
+			<div class="info-item">
+				<span class="label">排放量：</span>
+				<input type="number" id="displacement" placeholder="请输入汽车排放量" min="0">
+			</div>
+			<div class="info-item">
+				<span class="label">日租价格(原价)：</span>
+				<input type="number" id="origin_price" placeholder="请输入价格" min="0" step="0.1">
+			</div>
+			<div class="info-item">
+				<span class="label">折扣：</span>
+				<input type="number" id="discount" placeholder="请输入折扣" min="0" step="0.1">
+			</div>
+			<div class="info-item">
+				<span class="label">库存数量：</span>
+				<input type="number" id="stock" placeholder="请输入库存数量" min="1">
+			</div>
+
+			<!-- 按钮组 -->
+			<div class="btn-group">
+				<button class="btn-back" onclick="back()">返回</button>
+				<button class="btn-save" onclick="addCar()">上架</button>
+			</div>
+		</div>
+		<script src="../js/request.js"></script>
+		<script>
+			// 获取URL传递的用户名
+			const params = new URLSearchParams(location.search);
+			const username = decodeURIComponent(params.get('username')) || '';
+			const carId = params.get('id');
+			// 页面加载时自动填充商家名
+			window.onload = function() {
+				if (!username) {
+					showToast('用户名无效，请重新登录', 'error');
+					setTimeout(() => {
+						location.href = '/static/manage/pages/admin_login.html';
+					}, 1500);
+					return;
+				}
+				// 填充商家名，只读不可改
+				document.getElementById('username').value = username;
+			};
+
+			// 车辆图片上传预览
+			document.getElementById('carImageInput').addEventListener('change', function(e) {
+				const file = e.target.files[0];
+				if (!file) return;
+				// 生成临时预览地址
+				const url = URL.createObjectURL(file);
+				document.getElementById('carPreview').src = url;
+			});
+
+			// 返回按钮
+			function back() {
+				history.back();
+			}
+
+			// 保存新增车辆
+			async function addCar() {
+				// 获取表单数据
+				const brand = document.getElementById('brand').value.trim();
+				const seats = document.getElementById('seats').value.trim();
+				const year = document.getElementById('year').value.trim();
+				const tags = document.getElementById('tags').value.trim();
+				const displacement = document.getElementById('displacement').value.trim();
+				const origin_price = document.getElementById('origin_price').value.trim();
+				const discount = document.getElementById('discount').value.trim();
+				const fuel = document.getElementById('fuel').value.trim();
+				const stock = document.getElementById('stock').value.trim();
+				const carImageFile = document.getElementById('carImageInput').files[0];
+
+				// 前端校验
+				if (!brand) {
+					showToast('请输入汽车品牌', 'error');
+					return;
+				}
+				if (!seats) {
+					showToast('请输入座位数', 'error');
+					return;
+				}
+				if (!fuel) {
+					showToast('请选择燃油类型', 'error');
+					return;
+				}
+				if (!origin_price) {
+					showToast('请输入日租价格', 'error');
+					return;
+				}
+				if (!stock) {
+					showToast('请输入库存数量', 'error');
+					return;
+				}
+				if (!carImageFile) {
+					showToast('请上传车辆图片', 'error');
+					return;
+				}
+
+				// 构建FormData（用于上传文件）
+				const formData = new FormData();
+				formData.append('id',carId);
+				formData.append('Merchantname', username);
+				formData.append('name', brand);
+				formData.append('seats', seats);
+				formData.append('year', year);
+				formData.append('tags', tags);
+				formData.append('displacement', displacement);
+				formData.append('discount', discount);
+				formData.append('fuel', fuel);
+				formData.append('origin_price', origin_price);
+				formData.append('stock', stock);
+				formData.append('images', carImageFile);
+
+				try {
+					// 调用后端接口
+					const res = await fetch('/api/manage/car/add_car', {
+						method: 'POST',
+						body: formData
+					});
+					const result = await res.json();
+
+					if (result.code === 200) {
+						showToast(result.msg, 'success');
+						// 成功后返回车辆列表页
+						setTimeout(() => {
+							location.href = `/static/manage/pages/index.html?username=${encodeURIComponent(username)}`;
+						}, 2000);
+					} else {
+						showToast(result.msg || '新增失败', 'error');
+					}
+				} catch (err) {
+					console.error('新增车辆失败:', err);
+					showToast('网络错误，请重试', 'error');
+				}
+			}
+		</script>
+	</body>
+</html>

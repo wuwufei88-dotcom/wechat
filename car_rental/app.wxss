@@ -1,0 +1,224 @@
+/* app.wxss - 全局样式（现代化主色 + 设计 token） */
+@font-face {
+  font-family: 'MiSans';
+  src: url('/static/fonts/MiSans-Regular.woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'MiSans';
+  src: url('/static/fonts/MiSans-Medium.woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+page {
+  --color-primary: #0d9488;
+  --color-primary-dark: #0f766e;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-border: #e2e8f0;
+  --shadow-card: 0 4rpx 24rpx rgba(15,23,42,0.06);
+  --radius-card: 24rpx;
+
+  background-color: var(--color-bg);
+  font-family: 'MiSans', -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: var(--color-text);
+  font-size: 28rpx;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+button::after {
+  border: none !important;
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+button::before {
+  border: none !important;
+  content: none !important;
+  display: none !important;
+}
+
+/* ===== 通用布局 ===== */
+.container {
+  padding: 0 0 120rpx;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+
+/* ===== 按钮 ===== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+  border-radius: 50rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+  border-radius: 50rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+/* ===== 标签/徽章 ===== */
+.badge {
+  display: inline-block;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  line-height: 1.4;
+}
+
+.tag-blue {
+  background: #ccfbf1;
+  color: var(--color-primary);
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+/* ===== 价格 ===== */
+.price {
+  color: #ff4d4f;
+  font-weight: 700;
+}
+
+.price-unit {
+  font-size: 24rpx;
+  font-weight: normal;
+}
+
+/* ===== 分割线 ===== */
+.divider {
+  height: 1rpx;
+  background: var(--color-border);
+  margin: 0 32rpx;
+}
+
+/* ===== 空状态 ===== */
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  color: var(--color-text-secondary);
+}
+
+.empty-box image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-box text {
+  font-size: 28rpx;
+}
+
+/* ===== 加载 ===== */
+.loading-box {
+  display: flex;
+  justify-content: center;
+  padding: 40rpx;
+  color: var(--color-text-secondary);
+  font-size: 26rpx;
+}
+
+/* ===== Section 标题 ===== */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 32rpx 20rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 36rpx;
+  background: var(--color-primary);
+  border-radius: 4rpx;
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}

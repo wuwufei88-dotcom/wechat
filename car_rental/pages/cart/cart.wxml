@@ -1,0 +1,112 @@
+<!-- pages/cart/cart.wxml -->
+<view class="container" wx:if="{{cartList.length > 0}}">
+  <!-- 编辑按钮 -->
+  <view class="cart-header">
+    <text class="total-count">共 {{totalCount}} 件车型</text>
+    <text class="edit-btn" bindtap="toggleEdit">{{editing ? '完成' : '编辑'}}</text>
+  </view>
+
+  <!-- 按商家分组 -->
+  <view class="merchant-group" wx:for="{{groupedCart}}" wx:key="merchantId">
+    <view class="group-header">
+      <checkbox value="{{item.merchantId}}" 
+                checked="{{item.allSelected}}"
+                bindtap="toggleMerchantSelect" data-mid="{{item.merchantId}}"
+                color="#0d9488"/>
+      <image src="{{item.merchantLogo}}" class="g-logo" mode="aspectFill"/>
+      <text class="g-name">{{item.merchantName}}</text>
+    </view>
+
+    <view class="cart-item" wx:for="{{item.items}}" wx:key="id" wx:for-item="car">
+      <!-- 选择框 -->
+      <checkbox value="{{car.id}}" checked="{{car.selected}}"
+                bindtap="toggleItemSelect" data-id="{{car.id}}"
+                color="#0d9488" class="item-check"/>
+      <!-- 图片 -->
+      <image src="{{car.imageUrl}}" class="ci-img" mode="aspectFill"
+             bindtap="goDetail" data-id="{{car.id}}"/>
+      <!-- 信息 -->
+      <view class="ci-info">
+        <text class="ci-name">{{car.name}}</text>
+        <view class="ci-tags">
+          <text class="tag-blue" wx:for="{{car.tags}}" wx:key="*this" wx:for-item="t">{{t}}</text>
+        </view>
+        <!-- 数量（同款多辆） -->
+        <view class="days-row">
+          <text class="days-label">数量</text>
+          <view class="days-ctrl">
+            <view class="day-btn {{car.quantity <= 1 ? 'disabled' : ''}}" 
+                  bindtap="changeQuantity" data-id="{{car.id}}" data-delta="-1">−</view>
+            <text class="days-num">{{car.quantity}}</text>
+            <view class="day-btn" bindtap="changeQuantity" data-id="{{car.id}}" data-delta="1">+</view>
+          </view>
+        </view>
+        <!-- 租赁天数 -->
+        <view class="days-row">
+          <text class="days-label">租赁天数</text>
+          <view class="days-ctrl">
+            <view class="day-btn {{car.days <= 1 ? 'disabled' : ''}}" 
+                  bindtap="changeDays" data-id="{{car.id}}" data-delta="-1">−</view>
+            <text class="days-num">{{car.days}}</text>
+            <view class="day-btn" bindtap="changeDays" data-id="{{car.id}}" data-delta="1">+</view>
+          </view>
+        </view>
+        <!-- 价格 + 删除 -->
+        <view class="ci-bottom">
+          <view>
+            <text class="ci-price">¥{{car.price * car.days * (car.quantity || 1)}}</text>
+            <text class="ci-unit"> (¥{{car.price}}/天{{car.quantity > 1 ? ' × ' + car.quantity + '辆' : ''}})</text>
+          </view>
+          <view class="del-btn" wx:if="{{editing}}" bindtap="removeItem" data-id="{{car.id}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 猜你喜欢 -->
+  <view class="section-header" wx:if="{{!editing}}">
+    <text class="section-title">猜你喜欢</text>
+  </view>
+  <scroll-view class="rec-scroll" scroll-x wx:if="{{!editing}}">
+    <view class="rec-list">
+      <view class="rec-item card" wx:for="{{recommend}}" wx:key="id"
+            bindtap="goDetail" data-id="{{item.id}}">
+        <image src="{{item.imageUrl}}" class="rec-img" mode="aspectFill"/>
+        <text class="rec-name">{{item.name}}</text>
+        <text class="rec-price">¥{{item.price}}/天</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部安全区 -->
+  <view style="height:160rpx"/>
+</view>
+
+<!-- 空购物车 -->
+<view class="empty-cart" wx:if="{{cartList.length === 0}}">
+  <text class="empty-icon">🛒</text>
+  <text class="empty-text">购物车是空的</text>
+  <text class="empty-sub">快去选几辆心仪的车吧~</text>
+  <view class="go-shop" bindtap="goCarList">去浏览车型</view>
+</view>
+
+<!-- 底部结算栏 -->
+<view class="checkout-bar" wx:if="{{cartList.length > 0}}">
+  <view class="select-all" bindtap="toggleSelectAll">
+    <checkbox checked="{{allSelected}}" color="#0d9488" bindtap="toggleSelectAll"/>
+    <text>全选</text>
+  </view>
+  <view class="checkout-info" wx:if="{{!editing}}">
+    <view class="total-price-row">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    <text class="save-text" wx:if="{{saveAmount > 0}}">已省¥{{saveAmount}}</text>
+  </view>
+  <view class="checkout-btn {{selectedCount === 0 ? 'disabled' : ''}}" 
+        bindtap="checkout" wx:if="{{!editing}}">
+    结算({{selectedCount}})
+  </view>
+  <view class="del-selected-btn" wx:if="{{editing}}" 
+        bindtap="deleteSelected">删除({{selectedCount}})</view>
+</view>

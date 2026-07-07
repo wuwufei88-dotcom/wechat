@@ -1,0 +1,108 @@
+<!-- pages/ai-chat/ai-chat.wxml -->
+<view class="chat-page">
+  <!-- 自定义导航 -->
+  <view class="nav-bar" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-center">
+      <text class="nav-title">小驭</text>
+    </view>
+    <view class="nav-clear" bindtap="clearChat">清空</view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="msg-scroll" scroll-y scroll-into-view="{{scrollId}}"
+               scroll-with-animation style="margin-top:{{navHeight}}px">
+    <view class="msg-scroll-inner">
+    <!-- 欢迎消息 -->
+    <view class="welcome-card" wx:if="{{msgList.length === 0}}">
+      <view class="ai-avatar-big"><image class="ai-avatar-img" src="/assets/icons/menu-ai.png" mode="aspectFit"/></view>
+      <text class="welcome-title">你好，我是小驭</text>
+      <text class="welcome-sub">我可以帮你推荐车型、解答问题</text>
+      <view class="quick-asks">
+        <view class="qa-item" wx:for="{{quickAsks}}" wx:key="*this"
+              bindtap="sendQuickAsk" data-text="{{item}}">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 消息气泡 -->
+    <view wx:for="{{msgList}}" wx:key="id" id="msg-{{item.id}}" class="msg-wrap">
+      <!-- AI消息 -->
+      <view class="msg-row ai-row" wx:if="{{item.role === 'ai'}}">
+        <view class="ai-avatar"><image class="ai-avatar-img" src="/assets/icons/menu-ai.png" mode="aspectFit"/></view>
+        <view class="msg-content-wrap">
+          <view class="msg-bubble ai-bubble {{item.typing ? 'typing-bubble' : ''}}"
+                bindtap="openMessageActions"
+                data-id="{{item.id}}"
+                data-content="{{item.content}}">
+            <text wx:if="{{!item.typing}}">{{item.content}}</text>
+            <view class="typing-dots" wx:else>
+              <view class="dot"/>
+              <view class="dot"/>
+              <view class="dot"/>
+            </view>
+          </view>
+          <!-- 推荐车型卡片 -->
+          <view class="rec-cards" wx:if="{{item.recCars && item.recCars.length > 0}}">
+            <view class="rec-car-row" wx:for="{{item.recCars}}" wx:key="id" wx:for-item="car"
+                  bindtap="goCarDetail" data-id="{{car.id}}">
+              <image src="{{car.imageUrl}}" class="rc-img" mode="aspectFill"/>
+              <view class="rc-info">
+                <text class="rc-name">{{car.name}}</text>
+                <text class="rc-price">¥{{car.price}}/天</text>
+              </view>
+              <view class="rc-add {{car.added ? 'added' : ''}}" catchtap="addToCart" data-item="{{car}}" data-msg-id="{{item.id}}">
+                {{car.added ? '已加入' : '加入'}}
+              </view>
+            </view>
+          </view>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+      </view>
+
+      <!-- 用户消息 -->
+      <view class="msg-row user-row" wx:if="{{item.role === 'user'}}">
+        <view class="msg-content-wrap user-content-wrap">
+          <view class="msg-bubble user-bubble"
+                bindtap="openMessageActions"
+                data-id="{{item.id}}"
+                data-content="{{item.content}}">
+            <image
+              wx:if="{{item.imageUrl}}"
+              src="{{item.imageUrl}}"
+              class="user-upload-img"
+              mode="aspectFill"
+            />
+            <text wx:if="{{item.content}}">{{item.content}}</text>
+          </view>
+          <text class="msg-time user-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="scroll-bottom-spacer"/>
+    </view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar">
+    <!-- 选中图片缩略图（发送前预览，可删除） -->
+    <view class="picked-image" wx:if="{{pickedImagePath}}">
+      <image class="picked-thumb" src="{{pickedImagePath}}" mode="aspectFill" />
+      <view class="picked-remove" bindtap="clearPickedImage">×</view>
+    </view>
+    <view class="input-row">
+      <view class="input-wrap">
+        <input class="chat-input" placeholder="问我任何关于租车的问题..."
+               value="{{inputText}}" bindinput="onInput"
+               confirm-type="send" bindconfirm="sendMsg"
+               adjust-position focus="{{inputFocus}}"/>
+      </view>
+      <view class="upload-btn" bindtap="chooseCarImage">
+        <text>上传图片</text>
+      </view>
+      <view class="send-btn {{canSend ? 'active' : ''}}" bindtap="sendMsg">
+        <text>发送</text>
+      </view>
+    </view>
+  </view>
+</view>

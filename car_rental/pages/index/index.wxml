@@ -1,0 +1,133 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="top-bar">
+    <view class="search-box" hover-class="none" bindtap="goSearch">
+      <image class="search-icon-img" src="/assets/icons/search-upload.png" mode="aspectFit"/>
+      <text class="search-placeholder">搜索</text>
+    </view>
+    <view class="ai-entry" hover-class="none" bindtap="goAiChat">
+      <image class="ai-entry-img" src="/assets/icons/menu-ai.png" mode="aspectFit"/>
+    </view>
+  </view>
+
+  <!-- 轮播图：大号斜体文案，无红色标签 -->
+  <swiper class="banner-swiper" autoplay circular indicator-dots
+          indicator-active-color="#0d9488" interval="4000">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner-item">
+        <image src="{{item.imageUrl}}" class="banner-img" mode="aspectFill"
+               bindtap="onBannerTap" data-item="{{item}}"/>
+        <view class="banner-title" wx:if="{{item.title}}">{{item.title}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 公告栏 -->
+  <view class="notice-bar card" wx:if="{{notices.length > 0}}" bindtap="goNoticeList">
+    <text class="notice-icon">📢</text>
+    <swiper class="notice-swiper" autoplay vertical circular interval="3000">
+      <swiper-item wx:for="{{notices}}" wx:key="id">
+        <text class="notice-text">{{item.content}}</text>
+      </swiper-item>
+    </swiper>
+    <text class="notice-arrow">›</text>
+  </view>
+
+  <!-- 热门车型 -->
+  <view class="section-header">
+    <text class="section-title">热门车型</text>
+    <text class="section-more" bindtap="goCarList">查看全部 ›</text>
+  </view>
+
+  <!-- 车型分类 Tab -->
+  <scroll-view class="cate-scroll" scroll-x show-scrollbar="{{false}}">
+    <view class="cate-list">
+      <view class="cate-item {{activeCate === item.id ? 'active' : ''}}"
+            wx:for="{{carCategories}}" wx:key="id"
+            bindtap="onCateChange" data-id="{{item.id}}" data-name="{{item.name}}">
+        {{item.name}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 车辆列表（横向滑动） -->
+  <scroll-view class="car-scroll" scroll-x show-scrollbar="{{false}}">
+    <view class="car-scroll-list">
+      <view class="car-card card" wx:for="{{hotCars}}" wx:key="id"
+            bindtap="goCarDetail" data-id="{{item.id}}">
+        <image src="{{item.imageUrl}}" class="car-img" mode="aspectFill"/>
+        <view class="car-info">
+          <view class="car-name-row">
+            <text class="car-name">{{item.name}}</text>
+            <view class="fav-btn" catchtap="toggleFav" data-id="{{item.id}}">
+              <text>{{item.isFav ? '❤️' : '🤍'}}</text>
+            </view>
+          </view>
+          <view class="car-tags">
+            <text class="tag-blue" wx:for="{{item.tags || []}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+          <view class="car-price-row">
+            <view>
+              <text class="price">¥{{item.price}}</text>
+              <text class="price-unit price">/天</text>
+            </view>
+            <view class="cart-btn" catchtap="addToCart" data-item="{{item}}">加入</view>
+          </view>
+          <view class="car-meta">
+            <text class="meta-text">{{item.merchantName}}</text>
+            <text class="meta-text">{{item.orders}}次租赁</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 优质商家：点击「全部」展开更多 -->
+  <view class="section-header">
+    <text class="section-title">优质商家</text>
+    <text class="section-more" catchtap="goMerchantList">{{showAllMerchants ? '收起' : '全部'}} ›</text>
+  </view>
+
+  <view class="merchant-list">
+    <view class="merchant-card card" wx:for="{{displayMerchants}}" wx:key="id"
+          bindtap="goMerchant" data-id="{{item.id}}" data-name="{{item.name}}">
+      <image src="{{item.logo}}" class="merchant-logo" mode="aspectFill"/>
+      <view class="merchant-info">
+        <view class="merchant-name-row">
+          <text class="merchant-name">{{item.name}}</text>
+          <view class="fav-merchant" catchtap="toggleMerchantFav" data-id="{{item.id}}">
+            {{item.isFav ? '❤️' : '🤍'}}
+          </view>
+        </view>
+        <view class="merchant-tags">
+          <text class="tag-blue">{{item.type}}</text>
+          <text class="merchant-rating">⭐ {{item.rating}}</text>
+        </view>
+        <text class="merchant-addr">📍 {{item.address}}</text>
+        <text class="merchant-count">在售车型：{{item.carCount}}辆</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 为你推荐（AI推荐） -->
+  <view class="section-header" wx:if="{{recommendCars.length > 0}}">
+    <text class="section-title">小驭为你推荐</text>
+    <text class="section-more" bindtap="refreshRecommend">换一批 ›</text>
+  </view>
+
+  <view class="recommend-list" wx:if="{{recommendCars.length > 0}}">
+    <view class="rec-car-card card" wx:for="{{recommendCars}}" wx:key="id"
+          bindtap="goCarDetail" data-id="{{item.id}}">
+      <image src="{{item.imageUrl}}" class="rec-car-img" mode="aspectFill"/>
+      <view class="rec-car-info">
+        <text class="rec-car-name">{{item.name}}</text>
+        <text class="price rec-price">¥{{item.price}}/天</text>
+        <text class="rec-reason">{{item.reason}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="page-bottom">— 已显示全部内容 —</view>
+</view>

@@ -1,0 +1,71 @@
+<!-- pages/review/review.wxml -->
+<view class="container">
+  <view class="review-card card" wx:if="{{orderId}}">
+    <view class="sec-title">发表评价</view>
+    <view class="car-preview">
+      <image src="{{orderInfo.imageUrl}}" class="rv-car-img" mode="aspectFill"/>
+      <text class="rv-car-name">{{orderInfo.carName}}</text>
+    </view>
+    <!-- 星级评分 -->
+    <view class="star-section">
+      <text class="star-label">综合评分</text>
+      <view class="stars">
+        <text class="star {{rating >= item ? 'lit' : ''}}"
+              wx:for="{{[1,2,3,4,5]}}" wx:key="*this"
+              bindtap="setRating" data-val="{{item}}">★</text>
+      </view>
+      <text class="star-text">{{starLabels[rating - 1] || '请打分'}}</text>
+    </view>
+    <!-- 快捷标签 -->
+    <view class="tag-section">
+      <text class="tag-sec-label">快捷评价</text>
+      <view class="quick-tags">
+        <view class="q-tag {{tagSelectedSet[item] ? 'active' : ''}}"
+              wx:for="{{quickTags}}" wx:key="*this"
+              bindtap="toggleTag" data-tag="{{item}}">{{item}}</view>
+      </view>
+    </view>
+    <!-- 文字评价 -->
+    <view class="text-section">
+      <textarea class="rv-textarea" placeholder="分享您的租车体验（选填）..."
+                value="{{content}}" bindinput="onContent" maxlength="500"/>
+      <text class="rv-count">{{content.length}}/500</text>
+    </view>
+    <!-- 上传图片 -->
+    <view class="img-section">
+      <text class="img-label">上传图片（最多4张）</text>
+      <view class="img-list">
+        <view class="rv-img-item" wx:for="{{reviewImgs}}" wx:key="*this">
+          <image src="{{item}}" class="rv-upload-img" mode="aspectFill"/>
+          <view class="img-del" catchtap="removeImg" data-idx="{{index}}">✕</view>
+        </view>
+        <view class="add-img-btn" wx:if="{{reviewImgs.length < 4}}" bindtap="addImg">
+          <text>+</text>
+          <text class="add-img-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+    <view class="submit-rv-btn btn-primary" bindtap="submitReview">提交评价</view>
+  </view>
+
+  <!-- 我的评价列表 -->
+  <view wx:if="{{!orderId}}">
+    <view class="my-review-item card" wx:for="{{myReviews}}" wx:key="id">
+      <view class="mr-header">
+        <text class="mr-car">{{item.carName}}</text>
+        <text class="mr-date">{{item.date}}</text>
+      </view>
+      <view class="mr-stars">
+        <text class="star lit" wx:for="{{item.starArr}}" wx:key="*this">★</text>
+      </view>
+      <text class="mr-content">{{item.content}}</text>
+      <view class="mr-tags">
+        <text class="rv-tag" wx:for="{{item.tags || []}}" wx:key="*this" wx:for-item="t">{{t}}</text>
+      </view>
+    </view>
+    <view class="empty-box" wx:if="{{myReviews.length === 0}}">
+      <text style="font-size:100rpx">⭐</text>
+      <text>暂无评价记录</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,171 @@
+/* pages/address/address.wxss */
+.container {
+  background: #f8fafc;
+  min-height: 100vh;
+  padding: 20rpx 24rpx 200rpx;
+}
+
+.addr-card {
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+.addr-body {
+  padding: 28rpx;
+}
+
+.addr-top {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.a-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #222;
+}
+
+.a-phone {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.default-tag {
+  background: #ccfbf1;
+  color: #0d9488;
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+.a-detail {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.6;
+  display: block;
+}
+
+.addr-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32rpx;
+  padding: 16rpx 28rpx;
+  border-top: 1rpx solid #f8fafc;
+  background: #fafafa;
+}
+
+.a-action {
+  font-size: 26rpx;
+  color: #0d9488;
+}
+
+.a-action.red { color: #ff4d4f; }
+
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+  gap: 20rpx;
+  color: #bbb;
+  font-size: 30rpx;
+}
+
+.add-btn-wrap {
+  position: fixed;
+  bottom: 40rpx; left: 24rpx; right: 24rpx;
+}
+
+.add-addr-btn {
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: #fff;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(26,115,232,0.35);
+}
+
+/* 表单弹窗 */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+
+.addr-form {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx 60rpx;
+  background: #fff;
+}
+
+.form-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #222;
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.f-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f8fafc;
+  gap: 16rpx;
+}
+
+.switch-item { border-bottom: none; }
+
+.f-label {
+  font-size: 28rpx;
+  color: #555;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.f-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  height: 64rpx;
+  line-height: 64rpx;
+}
+
+.picker-view {
+  color: #333;
+}
+
+.form-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.f-cancel {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: 2rpx solid #ddd;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  color: #666;
+}
+
+.f-save {
+  flex: 2;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+}

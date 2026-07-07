@@ -1,0 +1,209 @@
+/* pages/merchant-detail/merchant-detail.wxss */
+.container {
+  background: #f8fafc;
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: 40rpx;
+}
+
+.card {
+  background: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 商家头部 */
+.merchant-header {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  border-radius: 20rpx;
+  gap: 24rpx;
+}
+
+.merchant-logo {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+  background: #f0f0f0;
+}
+
+.merchant-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.merchant-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.merchant-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #222;
+}
+
+.fav-merchant {
+  font-size: 32rpx;
+}
+
+.merchant-tags {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 10rpx;
+}
+
+.tag-blue {
+  font-size: 22rpx;
+  color: #0d9488;
+  background: #ccfbf1;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.merchant-rating {
+  font-size: 24rpx;
+  color: #fa8c16;
+}
+
+.merchant-addr,
+.merchant-count {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 6rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-merchant {
+  width: 100%;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+  padding: 40rpx 0;
+}
+
+/* 在售车辆标题 */
+.section-title-bar {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222;
+}
+
+/* 车辆网格 */
+.car-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.grid-card {
+  border-radius: 20rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.discount-tag {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  z-index: 1;
+}
+
+.grid-img {
+  width: 100%;
+  height: 200rpx;
+}
+
+.grid-info {
+  padding: 16rpx 16rpx 20rpx;
+}
+
+.grid-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  display: block;
+  margin-bottom: 10rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid-tags {
+  display: flex;
+  gap: 8rpx;
+  flex-wrap: wrap;
+  margin-bottom: 14rpx;
+}
+
+.grid-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ff4d4f;
+}
+
+.day-text {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.loading-spin {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #e8e8e8;
+  border-top-color: #0d9488;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-box text:first-child {
+  margin-bottom: 20rpx;
+}

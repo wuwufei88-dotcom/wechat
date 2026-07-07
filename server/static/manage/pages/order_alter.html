@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>修改订单信息</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: "Microsoft YaHei", sans-serif;
+			}
+
+			body {
+				background-color: #f5f5f5;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 100vh;
+				padding: 20px;
+			}
+
+			.order-alter-card {
+				max-width: 700px;
+				width: 100%;
+				background-color: #fff;
+				border-radius: 8px;
+				padding: 30px;
+				box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+			}
+
+			.car-image-row {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 30px;
+				margin-bottom: 30px;
+			}
+
+			.car-image-wrapper {
+				width: 180px;
+				height: 120px;
+				border-radius: 8px;
+				border: 4px solid #f1f5f9;
+				overflow: hidden;
+				background-color: #f8fafc;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.car-preview-img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.info-item {
+				display: flex;
+				align-items: center;
+				padding: 12px 0;
+				font-size: 15px;
+			}
+
+			.info-item .label {
+				width: 100px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.info-item input,
+			.info-item select {
+				flex: 1;
+				padding: 8px 10px;
+				border: 1px solid #e2e8f0;
+				border-radius: 4px;
+				font-size: 15px;
+				outline-color: #3b82f6;
+			}
+
+			.btn-group {
+				text-align: center;
+				margin-top: 30px;
+				display: flex;
+				justify-content: center;
+				gap: 20px;
+			}
+
+			.btn-save {
+				padding: 10px 25px;
+				background-color: #3b82f6;
+				color: #fff;
+				border: none;
+				border-radius: 4px;
+				cursor: pointer;
+				font-size: 15px;
+			}
+
+			.btn-save:hover {
+				background-color: #3274d6;
+			}
+
+			.btn-back {
+				padding: 10px 25px;
+				background-color: #64748b;
+				color: #fff;
+				border: none;
+				border-radius: 4px;
+				cursor: pointer;
+				font-size: 15px;
+			}
+
+			.btn-back:hover {
+				background-color: #505d6f;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="order-alter-card">
+			<div class="car-image-row">
+				<div class="car-image-wrapper">
+					<img id="carPreview" class="car-preview-img" src="../img/car_images/default_car.jpeg" alt="车辆图片">
+				</div>
+			</div>
+
+			<div class="info-item">
+				<span class="label">订单号：</span>
+				<input type="text" id="id" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">商家名：</span>
+				<input type="text" id="Merchantname" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">汽车品牌：</span>
+				<input type="text" id="brand" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">订单状态：</span>
+				<select id="situation">
+					<option value="">请选择订单状态</option>
+					<option value="待支付">待支付</option>
+					<option value="待取车">待取车</option>
+					<option value="租赁中">租赁中</option>
+					<option value="已完成">已完成</option>
+					<option value="已取消">已取消</option>
+					<option value="已退款">已退款</option>
+				</select>
+			</div>
+			<div class="info-item">
+				<span class="label">租车人：</span>
+				<input type="text" id="person" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">开始时间：</span>
+				<input type="text" id="start_date" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">结束时间：</span>
+				<input type="text" id="end_date" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">租赁天数：</span>
+				<input type="text" id="day" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">取车地址：</span>
+				<input type="text" id="address" readonly>
+			</div>
+			<div class="info-item">
+				<span class="label">价格：</span>
+				<input type="text" id="price" readonly>
+			</div>
+			<div class="btn-group">
+				<button class="btn-back" onclick="back()">返回</button>
+				<button class="btn-save" onclick="updateOrder()">保存修改</button>
+			</div>
+		</div>
+		<script src="../js/request.js"></script>
+		<script>
+			const params = new URLSearchParams(location.search);
+			const orderId = params.get('id');
+			const menu = params.get('menu') || '';
+			const username = decodeURIComponent(params.get('username')) || '';
+
+			// 页面加载：根据订单ID查询并回填
+			window.onload = async function() {
+				if (!orderId) {
+					showToast("参数错误", "error");
+					return;
+				}
+
+				try {
+					const res = await request("/api/manage/order/queryid_order", {
+						id: orderId
+					}, "POST");
+					const order = res.data;
+					
+					$("id").value = order.id;
+					$("Merchantname").value = order.Merchantname;
+					$("brand").value = order.name;
+					$("situation").value = order.situation;
+					$("person").value = order.username;
+					$("start_date").value = order.start_date;
+					$("end_date").value = order.end_date;
+					$("day").value = order.total_days;
+					$("address").value = order.address;
+					$("price").value = order.total_price;
+
+					// 图片回显
+					if (order.imagecar) {
+						$("carPreview").src = `${baseUrl}/static/manage/img/${order.imagecar}`;
+					}
+				} catch (err) {
+					showToast("加载订单信息失败", "error");
+				}
+			};
+
+			// 保存订单修改
+			async function updateOrder() {
+				const id = orderId;
+				const situation = $("situation").value.trim();
+
+				// 前端校验
+				if (!id) {
+					showToast('ID不能为空', 'error');
+					return;
+				}
+				if (!situation) {
+					showToast('请输入订单状态', 'error');
+					return;
+				}
+
+				try {
+					const res = await request("/api/manage/order/update_order", {
+						id,
+						situation
+					}, "POST");
+
+					if (res.code === 200) {
+						showToast(res.msg, "success");
+						// 成功后返回当前修改订单页
+						setTimeout(() => {
+							location.href =
+								`/static/manage/pages/index.html?username=${encodeURIComponent(username)}&menu=${menu}`;
+						}, 2000);
+					} else {
+						showToast(res.msg || "修改失败", "error");
+					}
+				} catch (err) {
+					console.error("修改订单失败:", err);
+					showToast("网络错误", "error");
+				}
+			}
+
+			// 返回按钮
+			function back() {
+				history.back();
+			}
+
+			function $(id) {
+				return document.getElementById(id);
+			}
+		</script>
+	</body>
+</html>

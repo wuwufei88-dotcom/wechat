@@ -1,0 +1,55 @@
+<!-- pages/favorites/favorites.wxml -->
+<view class="container">
+  <!-- Tab -->
+  <view class="fav-tabs">
+    <view class="fav-tab {{activeTab === 'car' ? 'active' : ''}}"
+          bindtap="switchTab" data-val="car">收藏车型</view>
+    <view class="fav-tab {{activeTab === 'merchant' ? 'active' : ''}}"
+          bindtap="switchTab" data-val="merchant">收藏商家</view>
+  </view>
+
+  <!-- 收藏车型 -->
+  <view wx:if="{{activeTab === 'car'}}">
+    <view class="fav-grid" wx:if="{{favCars.length > 0}}">
+      <view class="fav-car-card card" wx:for="{{favCars}}" wx:key="id"
+            bindtap="goCarDetail" data-id="{{item.id}}">
+        <image src="{{item.imageUrl}}" class="fc-img" mode="aspectFill"/>
+        <view class="fc-del" catchtap="removeFavCar" data-id="{{item.id}}">✕</view>
+        <view class="fc-info">
+          <text class="fc-name">{{item.name}}</text>
+          <view class="fc-bottom">
+            <text class="fc-price price">¥{{item.price}}/天</text>
+            <view class="fc-cart" catchtap="addCart" data-item="{{item}}">+购物车</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-box" wx:else>
+      <text style="font-size:100rpx">❤️</text>
+      <text>暂无收藏车型</text>
+      <view class="go-btn" bindtap="goCarList">去逛逛</view>
+    </view>
+  </view>
+
+  <!-- 收藏商家 -->
+  <view wx:if="{{activeTab === 'merchant'}}">
+    <view class="fav-merchant-list" wx:if="{{favMerchants.length > 0}}">
+      <view class="fm-card card" wx:for="{{favMerchants}}" wx:key="id">
+        <image src="{{item.logo}}" class="fm-logo" mode="aspectFill"/>
+        <view class="fm-info">
+          <view class="fm-name-row">
+            <text class="fm-name">{{item.name}}</text>
+            <text class="fm-del" catchtap="removeFavMerchant" data-id="{{item.id}}">✕</text>
+          </view>
+          <text class="fm-type tag-blue">{{item.type}}</text>
+          <text class="fm-addr">📍 {{item.address}}</text>
+          <text class="fm-rating">⭐ {{item.rating}} · 在售{{item.carCount}}辆</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-box" wx:else>
+      <text style="font-size:100rpx">🏪</text>
+      <text>暂无收藏商家</text>
+    </view>
+  </view>
+</view>

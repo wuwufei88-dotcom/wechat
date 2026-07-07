@@ -1,0 +1,152 @@
+/* pages/car-reviews/car-reviews.wxss */
+.container {
+  background: #f8fafc;
+  min-height: 100vh;
+  padding: 24rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.sec-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 24rpx;
+}
+
+.rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.r-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.r-star-label {
+  width: 60rpx;
+  font-size: 26rpx;
+  color: #555;
+}
+
+.r-bar-bg {
+  flex: 1;
+  height: 20rpx;
+  background: #f0f0f0;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.r-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #fa8c16, #ffc53d);
+  border-radius: 10rpx;
+  transition: width 0.3s;
+}
+
+.r-pct {
+  width: 72rpx;
+  font-size: 24rpx;
+  color: #888;
+  text-align: right;
+}
+
+.review-item {
+  padding: 24rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.review-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.rv-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 14rpx;
+}
+
+.rv-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.rv-user-info {
+  flex: 1;
+}
+
+.rv-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+
+.rv-stars {
+  font-size: 22rpx;
+  color: #fa8c16;
+}
+
+.rv-date {
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+.rv-content {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 14rpx;
+  display: block;
+}
+
+.rv-imgs {
+  white-space: nowrap;
+  margin-bottom: 12rpx;
+}
+
+.rv-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 10rpx;
+  margin-right: 12rpx;
+  display: inline-block;
+}
+
+.rv-tags {
+  display: flex;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+
+.rv-tag {
+  background: #f8fafc;
+  color: #888;
+  font-size: 22rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+}
+
+.empty-tip, .loading-tip, .no-more {
+  text-align: center;
+  padding: 48rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.no-more {
+  padding: 24rpx;
+}

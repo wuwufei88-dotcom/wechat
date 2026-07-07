@@ -1,0 +1,18 @@
+/* 全局公共 CSS */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* 解决 uni-app 转 HTML 后的常见布局问题 */
+img {
+	display: block;
+	max-width: 100%;
+}
+
+button {
+	border: none;
+	background: none;
+	outline: none;
+}

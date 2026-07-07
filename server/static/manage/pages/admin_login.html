@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>商户登录</title>
+		<!-- 引入全局样式 -->
+		<link rel="stylesheet" href="/static/manage/css/global.css">
+		<!-- 引入管理登录页样式 -->
+		<link rel="stylesheet" href="/static/manage/css/admin_login.css">
+		<!-- 引入请求工具（request.js） -->
+		<script src="/static/manage/js/request.js"></script>
+	</head>
+	<body>
+		<div class="login-container">
+			<div class="main-title">汽车租赁平台管理端</div>
+			<div class="example">
+				<div class="login-title">商户登录</div>
+
+				<form id="loginForm">
+					<div class="fixed-form-item">
+						<label class="form-label">商户名：</label>
+						<input type="text" id="username" placeholder="请输入用户名" class="fixed-input" required>
+					</div>
+					<div class="fixed-form-item">
+						<label class="form-label">密码：</label>
+						<input type="password" id="password" placeholder="请输入6位密码" class="fixed-input" required>
+					</div>
+				</form>
+
+				<div class="button-container">
+					<button class="submit" id="loginBtn">登录</button>
+					<button class="reset" id="resetBtn">重置</button>
+					<a href="/static/manage/pages/admin_register.html" class="register-link">新用户，去注册</a>
+				</div>
+			</div>
+		</div>
+		<!-- 登录页逻辑 -->
+		<script src="/static/manage/js/admin_login.js"></script>
+	</body>
+</html>

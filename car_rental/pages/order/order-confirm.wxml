@@ -1,0 +1,133 @@
+<!-- pages/order/order-confirm.wxml -->
+<view class="container">
+  <!-- 取车地址 -->
+  <view class="addr-card card" bindtap="selectAddress">
+    <view wx:if="{{address}}">
+      <view class="addr-top">
+        <text class="addr-name">{{address.name}}</text>
+        <text class="addr-phone">{{address.phone}}</text>
+        <view class="addr-tag">取车地址</view>
+      </view>
+      <text class="addr-detail">📍 {{address.detail}}</text>
+    </view>
+    <view class="no-addr" wx:else>
+      <text class="no-addr-icon">📍</text>
+      <text class="no-addr-text">请选择取车地址</text>
+    </view>
+    <text class="addr-arrow">›</text>
+  </view>
+
+  <!-- 车辆列表 -->
+  <view class="order-items card">
+    <view class="sec-title">租赁车型</view>
+    <view class="order-item" wx:for="{{items}}" wx:key="id">
+      <image src="{{item.imageUrl}}" class="oi-img" mode="aspectFill"/>
+      <view class="oi-info">
+        <text class="oi-name">{{item.name}}</text>
+        <view class="oi-tags">
+          <text class="tag-blue" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="t">{{t}}</text>
+        </view>
+        <view class="oi-price-row">
+          <text class="oi-price">¥{{item.price}}/天{{item.quantity > 1 ? ' × ' + item.quantity + '辆' : ''}}</text>
+          <view class="days-ctrl">
+            <view class="day-btn {{item.days <= 1 ? 'disabled' : ''}}"
+                  bindtap="changeDays" data-id="{{item.id}}" data-delta="-1">−</view>
+            <text class="days-num">{{item.days}}天</text>
+            <view class="day-btn" bindtap="changeDays" data-id="{{item.id}}" data-delta="1">+</view>
+          </view>
+        </view>
+        <text class="oi-subtotal">小计：¥{{item.price * item.days * (item.quantity || 1)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 租赁时间 -->
+  <view class="time-card card">
+    <view class="sec-title">租赁时间</view>
+    <view class="time-row" bindtap="pickStartDate">
+      <text class="time-label">取车时间</text>
+      <view class="time-right">
+        <text class="time-val {{startDate ? '' : 'placeholder'}}">{{startDate || '请选择日期'}}</text>
+        <text class="time-arrow">›</text>
+      </view>
+    </view>
+    <view class="divider"/>
+    <view class="time-row" bindtap="pickEndDate">
+      <text class="time-label">还车时间</text>
+      <view class="time-right">
+        <text class="time-val {{endDate ? '' : 'placeholder'}}">{{endDate || '请选择日期'}}</text>
+        <text class="time-arrow">›</text>
+      </view>
+    </view>
+    <view class="divider"/>
+    <view class="time-row">
+      <text class="time-label">租赁天数</text>
+      <text class="time-val blue">{{totalDays}} 天</text>
+    </view>
+  </view>
+
+  <!-- 下单方式 -->
+  <view class="method-card card">
+    <view class="sec-title">下单方式</view>
+    <view class="method-item" wx:for="{{orderMethods}}" wx:key="val"
+          bindtap="selectMethod" data-val="{{item.val}}">
+      <view class="method-left">
+        <text class="method-icon">{{item.icon}}</text>
+        <view>
+          <text class="method-name">{{item.name}}</text>
+          <text class="method-desc">{{item.desc}}</text>
+        </view>
+      </view>
+      <view class="radio-circle {{orderMethod === item.val ? 'selected' : ''}}">
+        <view class="radio-dot" wx:if="{{orderMethod === item.val}}"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="coupon-card card" bindtap="selectCoupon">
+    <view class="sec-title">优惠券</view>
+    <view class="coupon-row">
+      <text class="coupon-text {{selectedCoupon ? 'has-coupon' : ''}}">
+        {{selectedCoupon ? '已选：' + selectedCoupon.name : '暂无可用优惠券'}}
+      </text>
+      <text class="coupon-save" wx:if="{{selectedCoupon}}">-¥{{selectedCoupon.amount}}</text>
+      <text class="coupon-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="remark-card card">
+    <view class="sec-title">备注</view>
+    <textarea class="remark-input" placeholder="有什么特殊需求可以告诉商家..."
+              value="{{remark}}" bindinput="onRemark" maxlength="200"/>
+    <text class="remark-count">{{remark.length}}/200</text>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="fee-card card">
+    <view class="sec-title">费用明细</view>
+    <view class="fee-row" wx:for="{{feeList}}" wx:key="label">
+      <text class="fee-label">{{item.label}}</text>
+      <text class="fee-val {{item.red ? 'red' : ''}}">{{item.val}}</text>
+    </view>
+    <view class="divider" style="margin:16rpx 0"/>
+    <view class="fee-row total-row">
+      <text class="fee-label total-label">应付总额</text>
+      <text class="fee-total">¥{{finalPrice}}</text>
+    </view>
+  </view>
+
+  <view style="height:160rpx"/>
+</view>
+
+<!-- 底部提交 -->
+<view class="submit-bar">
+  <view class="submit-price-wrap">
+    <text class="submit-label">合计</text>
+    <text class="submit-price">¥{{finalPrice}}</text>
+  </view>
+  <view class="submit-btn" bindtap="submitOrder" loading="{{submitting}}">
+    提交订单
+  </view>
+</view>

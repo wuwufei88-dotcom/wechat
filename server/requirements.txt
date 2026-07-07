@@ -1,0 +1,11 @@
+flask==3.0.0
+flask-sqlalchemy==3.1.1
+flask-jwt-extended==4.6.0
+flask-cors==4.0.0
+pymysql==1.1.0
+cryptography==41.0.7
+requests==2.31.0
+python-dotenv==1.0.0
+# 管理端营收分析图表（routes/manage.py）
+matplotlib==3.9.4
+pillow==11.0.0

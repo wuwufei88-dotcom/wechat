@@ -1,0 +1,525 @@
+/* 全局容器 */
+.admin-container {
+	display: flex;
+	min-height: 100vh;
+	background-color: #f5f5f5;
+}
+
+/* 侧边栏主体 */
+.sidebar {
+	width: 200px;
+	background-color: #273449;
+	color: #fff;
+	transition: width 0.5s ease;
+	position: relative;
+	flex-shrink: 0;
+	font-weight: bold;
+	/* 溢出隐藏 + 禁止换行 */
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+/* 侧边栏收起状态 */
+.sidebar.sidebar-collapsed {
+	width: 60px;
+}
+
+/* 折叠按钮 */
+.collapse-btn {
+	height: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	border-bottom: 1px solid #334155;
+	font-size: 20px;
+}
+
+/* 主菜单项 */
+.menu-item {
+	display: flex;
+	align-items: center;
+	padding: 12px 0px 12px 20px;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+	font-size: 15px;
+	gap: 20px;
+}
+
+.menu-item.active {
+	background-color: #000000;
+	color: #2563eb;
+}
+
+.menu-text:hover {
+	color: #2563eb;
+}
+
+.menu-arrow {
+	font-size: 17px;
+	margin-left: 25px;
+}
+
+/* 菜单文字（收起时隐藏） */
+.sidebar-collapsed .menu-text,
+.sidebar-collapsed .menu-arrow {
+	display: none;
+}
+
+/* 收起侧边栏时子菜单隐藏 */
+.sidebar-collapsed .sub-menu {
+	display: none;
+}
+
+/* 子菜单容器 */
+.sub-menu {
+	background-color: #1e293b;
+}
+
+/* 子菜单项 */
+.sub-menu-item {
+	padding: 10px 60px;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.sub-menu-item:hover,
+.sub-menu-item.active {
+	background-color: #000000;
+	color: #2563eb;
+}
+
+/* 主内容区 */
+.main-content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+}
+
+/* 页面标题栏 */
+.page-header {
+	height: 50px;
+	line-height: 50px;
+	font-size: 24px;
+	font-weight: bold;
+	margin-bottom: 20px;
+	color: #333;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+/* 退出登录按钮样式 */
+.btn-logout {
+	padding: 8px 16px;
+	border: none;
+	border-radius: 4px;
+	background-color: #ef4444;
+	color: #fff;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+	background-color: #dc2626;
+}
+
+/* 内容容器 */
+.content-wrapper {
+	background-color: #fff;
+	border-radius: 8px;
+	padding: 20px;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+	width: 1245px;
+}
+
+/* 表格工具栏 */
+.table-toolbar {
+	display: flex;
+	gap: 15px;
+	margin-bottom: 15px;
+}
+
+.btn-add,
+.btn-batchdelete {
+	padding: 8px 16px;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	transition: all 0.2s ease;
+}
+
+.btn-add {
+	background-color: #3b82f6;
+	color: #fff;
+}
+
+.btn-batchdelete {
+	background-color: #ef4444;
+	color: #fff;
+}
+
+.btn-add:hover {
+	background-color: #2563eb;
+}
+
+.btn-batchdelete:hover {
+	background-color: #dc2626;
+}
+
+/* 表格容器 */
+.table-container {
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	overflow-x: auto;
+	overflow-y: auto;
+	width: 100%;
+	height: 70vh;
+}
+
+.grid-table {
+	width: max-content;
+	min-width: 100%;
+	border-collapse: collapse;
+	table-layout: auto;
+}
+
+.grid-table th,
+.grid-table td {
+	padding: 12px 8px;
+	text-align: center;
+	border-right: 1px solid #e2e8f0;
+	border-bottom: 1px solid #e2e8f0;
+	min-height: 60px;
+	white-space: nowrap;
+}
+
+/* 统一美化滚动条（Chrome、Edge、Safari）- 左右/上下样式完全一致 */
+.table-container::-webkit-scrollbar {
+	/* 水平滚动条高度 / 垂直滚动条宽度 */
+	width: 10px;
+	height: 10px;
+}
+
+/* 滚动条轨道（背景） */
+.table-container::-webkit-scrollbar-track {
+	background: #f1f5f9;
+	border-radius: 4px;
+}
+
+/* 滚动条滑块（默认状态） */
+.table-container::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 4px;
+	/* 鼠标悬停变抓手 */
+	cursor: grab;
+}
+
+/* 滑块hover状态（悬停变色） */
+.table-container::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
+}
+
+/* 滑块拖动状态（按住变色，鼠标变抓握） */
+.table-container::-webkit-scrollbar-thumb:active {
+	background: #64748b;
+	cursor: grabbing;
+}
+
+.car-checkbox {
+	display: none;
+}
+
+.order-checkbox {
+	display: none;
+}
+
+/* 表头样式 */
+.tablecar-header,
+.tableorder-header,
+.tableannounce-header {
+	background-color: #f8fafc;
+	font-weight: 600;
+	color: #333;
+}
+
+/* 去掉最后一列边框 */
+.grid-table th:last-child,
+.grid-table td:last-child {
+	border-right: none;
+}
+
+/* 汽车图片 */
+.car-image {
+	width: 80px;
+	height: 60px;
+	object-fit: cover;
+	border-radius: 4px;
+	/* 水平居中 */
+	margin: 0 auto;
+}
+
+/* 操作按钮 */
+.btn-edit,
+.btn-delete {
+	padding: 5px 12px;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 12px;
+	margin: 0 4px;
+	vertical-align: middle;
+	/* 垂直居中 */
+}
+
+.btn-edit {
+	background-color: #3b82f6;
+	color: #fff;
+}
+
+.btn-edit:hover {
+	background-color: #2563eb;
+}
+
+.btn-delete {
+	background-color: #ef4444;
+	color: #fff;
+}
+
+.btn-delete:hover {
+	background-color: #dc2626;
+}
+
+/* 个人中心卡片 */
+.profile-card {
+	max-width: 600px;
+	margin: 0 auto;
+	padding: 30px;
+	background-color: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* 头像+注销按钮行 */
+.avatar-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 30px;
+}
+
+/* 注销账号按钮 */
+.btn-admin-delete {
+	padding: 10px 20px;
+	border: none;
+	border-radius: 6px;
+	background-color: #ef4444;
+	color: #fff;
+	cursor: pointer;
+	font-size: 16px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+}
+
+.btn-admin-delete:hover {
+	background-color: #dc2626;
+}
+
+.avatar-wrapper {
+	text-align: center;
+	margin-bottom: 30px;
+}
+
+.avatar {
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 4px solid #f1f5f9;
+}
+
+.info-item {
+	display: flex;
+	align-items: center;
+	padding: 12px 0;
+	border-bottom: 1px solid #e2e8f0;
+	font-size: 15px;
+}
+
+.info-item .label {
+	width: 80px;
+	font-weight: 600;
+	color: #333;
+}
+
+.password-item {
+	position: relative;
+}
+
+.eye-icon {
+	position: absolute;
+	right: 10px;
+	cursor: pointer;
+	font-size: 18px;
+}
+
+.profile-btn-group {
+	text-align: center;
+	margin-top: 30px;
+}
+
+/* 营收分析 */
+.tool-box {
+	background: white;
+	padding: 20px;
+	border-radius: 12px;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.tool-box select {
+	padding: 8px 12px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+}
+
+.btn {
+	padding: 10px 20px;
+	background: #3b82f6;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.btn:disabled {
+	background: #ccc;
+}
+
+.cards {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 20px;
+}
+
+.card {
+	flex: 1;
+	min-width: 180px;
+	background: white;
+	padding: 20px;
+	border-radius: 10px;
+	box-shadow: 0 2px 5px #00000008;
+}
+
+.card .label {
+	font-size: 14px;
+	color: #666;
+}
+
+.card .value {
+	font-size: 24px;
+	font-weight: 600;
+	margin-top: 6px;
+}
+
+.chart {
+	background: white;
+	padding: 20px;
+	border-radius: 10px;
+	margin-bottom: 16px;
+}
+
+.chart img {
+	max-width: 100%;
+	border-radius: 8px;
+}
+
+.suggest {
+	background: #e0f2fe;
+	border-left: 4px solid #3b82f6;
+	padding: 16px;
+	border-radius: 6px;
+	line-height: 1.6;
+}
+
+.empty {
+	text-align: center;
+	padding: 60px;
+	color: #999;
+	font-size: 18px;
+}
+
+/* 公告管理 */
+/* 公告新增/修改弹窗 */
+.modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 999;
+}
+
+.modal-content {
+	background: #fff;
+	width: 500px;
+	padding: 25px;
+	border-radius: 10px;
+}
+
+.modal-title{
+	margin-bottom: 20px;
+	font-weight: 600;
+}
+
+.form-item {
+	margin-bottom: 12px;
+}
+
+.form-item label {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.form-item input,
+.form-item select,
+.form-item textarea {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+}
+
+.btn-group {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+.btn-cancel {
+	background: #64748b;
+	color: #fff;
+	padding: 8px 16px;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.btn-cancel:hover {
+	background-color: #505d6f;
+}
